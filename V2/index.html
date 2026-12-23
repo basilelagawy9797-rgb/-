@@ -30,69 +30,182 @@
     <!-- Lightbox2 -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
 <style> #video-gallery > div {transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease} #video-gallery > div:hover {transform:translateY(-4px);border-color:#d4af3760;box-shadow:0 20px 50px #0006} #video-gallery video {object-fit:contain;background:#000} @media(prefers-reduced-motion:reduce){#video-gallery>div{transition:none}} </style>
-</head>
+<style>
+html{scroll-padding-top:80px}
+#hero{padding-top:100px;padding-bottom:24px;isolation:isolate}
+.hero-glow{position:absolute;inset:-20% 0 0;background:radial-gradient(ellipse at 87% 40%,#d4af3720,transparent 45%);pointer-events:none}
+.compact-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.portfolio-section{padding:22px 0 26px}
+.portfolio-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.portfolio-controls{display:flex;gap:8px;flex-shrink:0}
+.portfolio-controls button{display:grid;place-items:center;background:#121720;color:#d4af37;border:1px solid #d4af3750;border-radius:50%;width:42px;height:42px;transition:background .25s,transform .25s;cursor:pointer}
+.portfolio-controls button:hover{background:#d4af37;color:#06080d;transform:scale(1.05)}
+.portfolio-controls button:disabled{opacity:.3;cursor:default;transform:none}
+.portfolio-cta{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;border:1px solid #d4af3750;padding:13px 19px;color:#d4af37;border-radius:40px;font-size:12px;font-weight:700;transition:background .25s}
+.portfolio-cta:hover{background:#d4af37;color:#06080d}
+.media-rail{display:grid;grid-auto-flow:column;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#d4af3770 #121720;padding:2px 2px 12px;overscroll-behavior-x:contain}
+.photo-rail{grid-auto-columns:clamp(220px,23vw,308px)}
+.video-rail{grid-auto-columns:clamp(300px,38vw,480px)}
+.media-rail>div{scroll-snap-align:start;min-width:0;animation:portfolio-enter .48s both ease-out}
+.media-rail>div:nth-child(2){animation-delay:.06s}.media-rail>div:nth-child(3){animation-delay:.12s}.media-rail>div:nth-child(4){animation-delay:.18s}
+.media-rail>div:hover{border-color:#d4af3780}
+@keyframes portfolio-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#about,#services{padding-top:70px;padding-bottom:70px}
+@media(max-width:767px){#hero{padding-top:85px;padding-bottom:19px}.compact-intro{gap:14px;display:block}.compact-intro h1{font-size:26px;line-height:1.17}.compact-intro p.text-slate-400{font-size:13px;line-height:1.5}.compact-intro .portfolio-cta{display:none}.portfolio-section{padding:15px 0 20px}.portfolio-heading{margin-bottom:10px}.portfolio-heading p{font-size:12px}.portfolio-controls button{width:36px;height:36px}.photo-rail{grid-auto-columns:70%;gap:12px}.video-rail{grid-auto-columns:88%;gap:12px}.photo-rail>div .p-4{padding:10px 12px}.video-rail>div .p-4{padding:12px}.media-rail{padding-bottom:8px}#about,#services{padding-top:45px;padding-bottom:45px}}
+@media(prefers-reduced-motion:reduce){.media-rail{scroll-behavior:auto}.media-rail>div{animation:none}.portfolio-controls button{transition:none}}
+</style></head>
 <body class="bg-deep text-slate-200 font-sans antialiased selection:bg-gold selection:text-deep">
 
     <!-- Header -->
     <header class="fixed top-0 left-0 right-0 z-50 bg-deep/80 backdrop-blur-2xl border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3">
-                <img src="images/ai-company-logo.webp" alt="AI Media Production" class="w-32 h-16 object-contain sm:w-40" width="420" height="180"></a>
+                <img src="images/ai-company-logo.webp" alt="AI Media Production" class="w-28 h-12 object-contain sm:w-36 sm:h-16" width="420" height="180"></a>
 
-            <nav class="hidden md:flex items-center gap-10 text-xs font-semibold tracking-[0.15em] uppercase text-slate-400">
-                <a href="#hero" class="hover:text-gold transition-colors">Home</a>
-                <a href="#about" class="hover:text-gold transition-colors">About</a>
-                <a href="#services" class="hover:text-gold transition-colors">Services</a>
-                <a href="#photos" class="hover:text-gold transition-colors">Photo Portfolio</a>
-                <a href="#videos" class="hover:text-gold transition-colors">Video Reel</a>
-                </nav>
+            <nav class="hidden md:flex items-center gap-7 text-xs font-semibold tracking-wider uppercase text-slate-400">
+     <a href="#hero" class="hover:text-gold transition-colors">Home</a>
+     <a href="#photos" class="hover:text-gold transition-colors">Photos</a>
+     <a href="#videos" class="hover:text-gold transition-colors">Films</a>
+     <a href="#about" class="hover:text-gold transition-colors">About</a>
+     <a href="#services" class="hover:text-gold transition-colors">Services</a>
+     </nav>
 
             <a href="#videos" class="flex items-center gap-2 border border-gold/40 px-5 py-2.5 rounded-full text-gold text-xs font-bold tracking-widest uppercase hover:bg-gold hover:text-deep transition-all">Watch our work</a>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gold/10 via-deep to-deep">
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+    <!-- Compact introductory hero -->
+    <section id="hero" class="relative overflow-hidden bg-deep">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-6 relative z-10 compact-intro">
+        <div><p class="text-gold uppercase font-bold text-xs tracking-widest mb-3">AI Media Production</p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">Corporate stories. <span class="text-gold">Cinematic precision.</span></h1>
+        <p class="text-slate-400 mt-3 max-w-2xl">Professional photography and film production for exhibitions, conferences and corporate events.</p></div>
+        <a class="portfolio-cta" href="#videos">Watch films <i class="fa-solid fa-play" aria-hidden="true"></i></a>
+      </div>
+    </section>
+    <!-- Photo Gallery Section (All 7 User Images) -->
+    <section id="photos" class="portfolio-section bg-surface border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="portfolio-heading"><div><h2 class="text-2xl sm:text-3xl font-extrabold text-white">Photo Portfolio</h2><p class="text-slate-400 text-sm mt-1">Selected corporate and event photography.</p></div><div class="portfolio-controls" aria-label="Photo Portfolio navigation"><button type="button" data-slide="photo-gallery" data-dir="-1" aria-label="Previous Photo Portfolio"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" data-slide="photo-gallery" data-dir="1" aria-label="Next Photo Portfolio"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></div>
 
-        <div class="max-w-5xl mx-auto px-6 text-center relative z-10 py-20">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/20 text-gold text-xs font-bold tracking-widest uppercase mb-8">
-                <i class="fa-solid fa-award"></i> Premier Exhibition & Conference Documentation
-            </div>
-            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-8 leading-[1.1]">
-                Elevating Corporate Legacies <br>
-                <span class="bg-gradient-to-r from-gold via-goldLight to-amber-200 bg-clip-text text-transparent">Through Cinematic Precision</span>
-            </h1>
-            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-400 mb-12 font-light leading-relaxed">
-                Welcome to <strong class="text-white font-medium">Ai media production _effectiveness</strong>. We specialize in high-end event photography, video production, and real-time documentation for world-class summits and trade shows.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#photos" class="w-full sm:w-auto px-8 py-4 bg-gold text-deep font-bold text-xs uppercase tracking-[0.2em] rounded-xl hover:bg-white transition-all shadow-xl shadow-gold/10">
-                    Explore Portfolio
-                </a>
-                <a href="#videos" class="w-full sm:w-auto px-8 py-4 border border-white/10 text-white font-bold text-xs uppercase tracking-[0.2em] rounded-xl hover:bg-white/5 transition-all">
-                    Watch Video Portfolio
-                </a>
-            </div>
+            <div id="photo-gallery" class="media-rail photo-rail" tabindex="0" aria-label="Swipe to browse photographs">
+                <!-- Image 1 -->
+                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
+                    <a href="images/1.jpg" data-lightbox="gallery" data-title="Conference VIP Portrait">
+                        <div class="aspect-[4/3] overflow-hidden bg-surface">
+                            <img src="images/1.jpg" alt="Photo 1" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-white">Conference VIP Portrait</span>
+                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                    </a>
+                </div>
 
-            <!-- Stats -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 pt-12 border-t border-white/5 max-w-4xl mx-auto text-center">
-                <div>
-                    <div class="text-3xl font-extrabold text-white mb-1">500+</div>
-                    <div class="text-xs text-slate-400 tracking-wider uppercase">Events Covered</div>
+                <!-- Image 2 -->
+                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
+                    <a href="images/2.jpg" data-lightbox="gallery" data-title="Exhibition Delegate">
+                        <div class="aspect-[4/3] overflow-hidden bg-surface">
+                            <img src="images/2.jpg" alt="Photo 2" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-white">Exhibition Delegate</span>
+                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                    </a>
                 </div>
-                <div>
-                    <div class="text-3xl font-extrabold text-gold mb-1">100%</div>
-                    <div class="text-xs text-slate-400 tracking-wider uppercase">Client Satisfaction</div>
+
+                <!-- Image 3 -->
+                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
+                    <a href="images/3.jpg" data-lightbox="gallery" data-title="Event Keynote Speaker">
+                        <div class="aspect-[4/3] overflow-hidden bg-surface">
+                            <img src="images/3.jpg" alt="Photo 3" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-white">Event Keynote Speaker</span>
+                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                    </a>
                 </div>
-                <div>
-                    <div class="text-3xl font-extrabold text-white mb-1">4K/8K</div>
-                    <div class="text-xs text-slate-400 tracking-wider uppercase">Ultra HD Cinematic</div>
+
+                <!-- Image 4 -->
+                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
+                    <a href="images/4.jpg" data-lightbox="gallery" data-title="Conference Attendee">
+                        <div class="aspect-[4/3] overflow-hidden bg-surface">
+                            <img src="images/4.jpg" alt="Photo 4" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-white">Conference Attendee</span>
+                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                    </a>
                 </div>
-                <div>
-                    <div class="text-3xl font-extrabold text-gold mb-1">24/7</div>
-                    <div class="text-xs text-slate-400 tracking-wider uppercase">Media Delivery</div>
+
+                <!-- Image 5 -->
+                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
+                    <a href="images/5.jpg" data-lightbox="gallery" data-title="Summit Participant">
+                        <div class="aspect-[4/3] overflow-hidden bg-surface">
+                            <img src="images/5.jpg" alt="Photo 5" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-white">Summit Participant</span>
+                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                    </a>
                 </div>
+
+                <!-- Image 6 -->
+                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
+                    <a href="images/6.jpg" data-lightbox="gallery" data-title="Exhibition Organizer">
+                        <div class="aspect-[4/3] overflow-hidden bg-surface">
+                            <img src="images/6.jpg" alt="Photo 6" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-white">Exhibition Organizer</span>
+                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Image 7 -->
+                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all sm:col-span-2 lg:col-span-1">
+                    <a href="images/7.jpg" data-lightbox="gallery" data-title="Corporate Leader">
+                        <div class="aspect-[4/3] overflow-hidden bg-surface">
+                            <img src="images/7.jpg" alt="Photo 7" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-white">Corporate Leader</span>
+                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Showcase Section (Both User Videos) -->
+    <section id="videos" class="portfolio-section bg-deep border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="portfolio-heading"><div><h2 class="text-2xl sm:text-3xl font-extrabold text-white">Video Portfolio</h2><p class="text-slate-400 text-sm mt-1">Corporate films and event highlights.</p></div><div class="portfolio-controls" aria-label="Video Portfolio navigation"><button type="button" data-slide="video-gallery" data-dir="-1" aria-label="Previous Video Portfolio"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" data-slide="video-gallery" data-dir="1" aria-label="Next Video Portfolio"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></div>
+
+            <div id="video-gallery" class="media-rail video-rail" tabindex="0" aria-label="Swipe to browse films">
+                <!-- Video 1 -->
+                <div class="bg-surface border border-white/5 rounded-2xl overflow-hidden shadow-2xl">
+                    <div class="aspect-video bg-black flex items-center justify-center overflow-hidden">
+                        <iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/SDzy1ej9yDo" title="Exhibition & Conference Coverage Reel 1" loading="lazy" frameborder="0" allowfullscreen></iframe> 
+                     
+                    </div>
+                    <div class="p-4"><h3 class="text-base font-bold text-white mb-2">Exhibition & Conference Coverage Reel 1</h3>
+                        <p class="text-slate-400 text-sm font-light mb-6">Cinematic documentation of corporate summits and exhibition spaces.</p>
+                        <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-white/5">
+                            <span class="text-gold"><i class="fa-solid fa-film"></i> HD Production</span>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                
             </div>
         </div>
     </section>
@@ -186,141 +299,6 @@
         </div>
     </section>
 
-    <!-- Photo Gallery Section (All 7 User Images) -->
-    <section id="photos" class="py-32 bg-surface border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-2xl mx-auto mb-20">
-                <span class="text-gold font-bold text-xs uppercase tracking-[0.2em] block mb-3">Portfolio</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Photo Gallery</h2>
-                <p class="text-slate-400 font-light">Authentic exhibition and conference moments captured by Ai media production _effectiveness.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                <!-- Image 1 -->
-                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
-                    <a href="images/1.jpg" data-lightbox="gallery" data-title="Conference VIP Portrait">
-                        <div class="aspect-[4/3] overflow-hidden bg-surface">
-                            <img src="images/1.jpg" alt="Photo 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        </div>
-                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
-                            <span class="text-white">Conference VIP Portrait</span>
-                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Image 2 -->
-                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
-                    <a href="images/2.jpg" data-lightbox="gallery" data-title="Exhibition Delegate">
-                        <div class="aspect-[4/3] overflow-hidden bg-surface">
-                            <img src="images/2.jpg" alt="Photo 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        </div>
-                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
-                            <span class="text-white">Exhibition Delegate</span>
-                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Image 3 -->
-                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
-                    <a href="images/3.jpg" data-lightbox="gallery" data-title="Event Keynote Speaker">
-                        <div class="aspect-[4/3] overflow-hidden bg-surface">
-                            <img src="images/3.jpg" alt="Photo 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        </div>
-                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
-                            <span class="text-white">Event Keynote Speaker</span>
-                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Image 4 -->
-                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
-                    <a href="images/4.jpg" data-lightbox="gallery" data-title="Conference Attendee">
-                        <div class="aspect-[4/3] overflow-hidden bg-surface">
-                            <img src="images/4.jpg" alt="Photo 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        </div>
-                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
-                            <span class="text-white">Conference Attendee</span>
-                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Image 5 -->
-                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
-                    <a href="images/5.jpg" data-lightbox="gallery" data-title="Summit Participant">
-                        <div class="aspect-[4/3] overflow-hidden bg-surface">
-                            <img src="images/5.jpg" alt="Photo 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        </div>
-                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
-                            <span class="text-white">Summit Participant</span>
-                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Image 6 -->
-                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all">
-                    <a href="images/6.jpg" data-lightbox="gallery" data-title="Exhibition Organizer">
-                        <div class="aspect-[4/3] overflow-hidden bg-surface">
-                            <img src="images/6.jpg" alt="Photo 6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        </div>
-                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
-                            <span class="text-white">Exhibition Organizer</span>
-                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Image 7 -->
-                <div class="group bg-deep border border-white/5 rounded-xl overflow-hidden hover:border-gold/50 transition-all sm:col-span-2 lg:col-span-1">
-                    <a href="images/7.jpg" data-lightbox="gallery" data-title="Corporate Leader">
-                        <div class="aspect-[4/3] overflow-hidden bg-surface">
-                            <img src="images/7.jpg" alt="Photo 7" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        </div>
-                        <div class="p-4 flex items-center justify-between text-xs font-semibold">
-                            <span class="text-white">Corporate Leader</span>
-                            <span class="text-gold"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Video Showcase Section (Both User Videos) -->
-    <section id="videos" class="py-32 bg-deep">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-2xl mx-auto mb-20">
-                <span class="text-gold font-bold text-xs uppercase tracking-[0.2em] block mb-3">Cinematic</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Video Showcase</h2>
-                <p class="text-slate-400 font-light">High-definition event coverage and cinematic reels produced for our clients.</p>
-            </div>
-
-            <div id="video-gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Video 1 -->
-                <div class="bg-surface border border-white/5 rounded-2xl overflow-hidden shadow-2xl">
-                    <div class="aspect-video bg-black flex items-center justify-center overflow-hidden">
-                        <iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/SDzy1ej9yDo" title="Exhibition & Conference Coverage Reel 1" loading="lazy" frameborder="0" allowfullscreen></iframe> 
-                     
-                    </div>
-                    <div class="p-8">
-                        <h3 class="text-lg font-bold text-white mb-2">Exhibition & Conference Coverage Reel 1</h3>
-                        <p class="text-slate-400 text-sm font-light mb-6">Cinematic documentation of corporate summits and exhibition spaces.</p>
-                        <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-white/5">
-                            <span class="text-gold"><i class="fa-solid fa-film"></i> HD Production</span>
-                            
-                        </div>
-                    </div>
-                </div>
-
-                
-            </div>
-        </div>
-    </section>
-
     <!-- Production statement -->
     <section id="production" class="py-24 bg-surface border-t border-white/5"><div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"><div><h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Corporate stories. <span class="text-gold">Cinematic impact.</span></h2><p class="text-slate-400 font-light leading-relaxed">AI Media Production specializes in professional event coverage, commercial photography and corporate films. We combine cinematic imagery, thoughtful storytelling and efficient post-production to deliver polished work with a fast turnaround.</p></div><div class="grid gap-4"><div class="border border-white/10 rounded-xl p-5 text-white"><i class="fa-solid fa-camera text-gold mr-3"></i> Professional photography &amp; videography</div><div class="border border-white/10 rounded-xl p-5 text-white"><i class="fa-solid fa-film text-gold mr-3"></i> Corporate &amp; exhibition production</div><div class="border border-white/10 rounded-xl p-5 text-white"><i class="fa-solid fa-clock text-gold mr-3"></i> Fast, reliable delivery</div></div></div></section>
 
@@ -367,5 +345,16 @@
         }).catch(()=>{});
       })();
     </script>
-</body>
+<script>
+(() => {
+ const rails = ['photo-gallery','video-gallery'];
+ for (const id of rails) {
+   const rail = document.getElementById(id); if(!rail)continue;
+   const buttons = [...document.querySelectorAll('[data-slide="'+id+'"]')];
+   const update = () => { const max=rail.scrollWidth-rail.clientWidth; for(const button of buttons){const direction=Number(button.dataset.dir);button.disabled=max<2||(direction<0?rail.scrollLeft<2:rail.scrollLeft>=max-2);}};
+   for(const button of buttons){button.addEventListener('click',()=>{const gap=parseFloat(getComputedStyle(rail).columnGap)||16;const width=rail.firstElementChild?.getBoundingClientRect().width||250;rail.scrollBy({left:Number(button.dataset.dir)*(width+gap),behavior:'smooth'});});}
+   rail.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(rail);new MutationObserver(update).observe(rail,{childList:true});update();
+ }
+})();
+</script></body>
 </html>
