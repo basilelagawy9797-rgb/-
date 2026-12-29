@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ai media production _effectiveness | Elite Exhibition & Conference Documentation</title>
+    <title>AI Media Production</title>
+    <meta property="og:title" content="AI Media Production">
+    <meta name="twitter:title" content="AI Media Production">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans -->
@@ -192,6 +194,18 @@ html{scroll-padding-top:80px}
             <div id="video-gallery" class="media-rail video-rail" tabindex="0" aria-label="Swipe to browse films">
                 <div class="bg-surface border border-white/5 rounded-2xl overflow-hidden shadow-2xl">
                     <div class="aspect-video bg-black overflow-hidden">
+                        <video class="w-full h-full" controls playsinline preload="none" src="./al-dawaa.mp4" poster="./al-dawaa.jpg" aria-label="Al-Dawaa Pharmacies"></video>
+                    </div>
+                    <div class="p-6"><h3 class="text-lg font-bold text-white mb-2">Al-Dawaa Pharmacies</h3><p class="text-slate-400 text-sm font-light">School Visit Program</p></div>
+                </div>
+                <div class="bg-surface border border-white/5 rounded-2xl overflow-hidden shadow-2xl">
+                    <div class="aspect-video bg-black overflow-hidden">
+                        <video class="w-full h-full" controls playsinline preload="none" src="./alramz.mp4" poster="./alramz.jpg" aria-label="Alramz"></video>
+                    </div>
+                    <div class="p-6"><h3 class="text-lg font-bold text-white mb-2">Alramz</h3><p class="text-slate-400 text-sm font-light">Real Estate Event</p></div>
+                </div>
+                <div class="bg-surface border border-white/5 rounded-2xl overflow-hidden shadow-2xl">
+                    <div class="aspect-video bg-black overflow-hidden">
                         <iframe class="w-full h-full" src="https://drive.google.com/file/d/1lMpdmWVBIMNP-_g4lxEfGINnDVyczyWX/preview" title="Featured Corporate Film" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     </div>
                     <div class="p-4 flex items-center justify-between gap-3">
@@ -352,17 +366,22 @@ html{scroll-padding-top:80px}
           return el;
         };
         let active = null;
+        const featured = new Set([...gallery.querySelectorAll('video')].map(v => v.src));
+        gallery.addEventListener('play', ({target}) => {
+          if (!(target instanceof HTMLVideoElement)) return;
+          if (active && active !== target) active.pause();
+          active = target;
+        }, true);
         fetch('./videos.json', {cache:'no-store'}).then(r=>r.ok?r.json():[]).then(items=>{
           if(!Array.isArray(items)) return;
           for(const item of items){
             try {
               const source = new URL(item.url, location.href);
-              if(source.protocol!=='https:')continue;
+              if(featured.has(source.href)||source.protocol!=='https:')continue;
               const card=create('div','bg-surface border border-white/5 rounded-2xl overflow-hidden shadow-2xl');
               const frame=create('div', (item.orientation==='portrait'?'aspect-[9/16]':'aspect-video')+' bg-black flex items-center justify-center overflow-hidden');
               const video=create('video','w-full h-full');video.controls=true;video.playsInline=true;video.preload='none';video.src=source.href;
               if(item.poster){const poster=new URL(item.poster,location.href);if(poster.protocol==='https:')video.poster=poster.href;}
-              video.addEventListener('play',()=>{if(active&&active!==video)active.pause();active=video;});
               video.addEventListener('error',()=>{const message=create('p','text-xs text-slate-400 mt-3','Video unavailable. Please try again later.');if(!card.querySelector('[data-video-error]')){message.dataset.videoError='true';card.appendChild(message);}});
               const detail=create('div','p-6');detail.appendChild(create('h3','text-lg font-bold text-white mb-2',item.title||'Corporate Film'));
               if(item.description)detail.appendChild(create('p','text-slate-400 text-sm font-light',item.description));
