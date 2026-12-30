@@ -10,23 +10,5 @@
     "description": "Real Estate Event",
     "url": "./alramz.mp4",
     "poster": "./alramz.jpg"
-  },
-  {
-    "title": "upsource",
-    "description": "Exhibition Highlights",
-    "url": "./upsource.mp4",
-    "poster": "./upsource.jpg"
-  },
-  {
-    "title": "solutions by stc",
-    "description": "LEAP Highlights",
-    "url": "./solutions-stc.mp4",
-    "poster": "./solutions-stc.jpg"
-  },
-  {
-    "title": "pulse by solutions",
-    "description": "Brand Film",
-    "url": "./pulse.mp4",
-    "poster": "./pulse.jpg"
   }
 ]
